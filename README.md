@@ -4,8 +4,7 @@ Web app ucapan ulang tahun statis (HTML/CSS/JS) untuk **Adinda Nadira Larasati**
 - **Achievement Board** (validasi pencapaian/milestone)
 - **Sapio Puzzle** (3 pertanyaan reflektif untuk membuka pesan)
 
-Gaya bahasa: hangat, jujur, sedikit humor gelap ala stand-up (Wira Nagara vibe), dengan pesan bijak/puitis yang memotivasi. Tanpa foto.
-
+Gaya bahasa: hangat, jujur, sedikit humor gelap ala stand-up (hangat dan jujur), dengan pesan bijak/puitis yang memotivasi. 
 ## Isi folder
 - `index.html` - halaman utama
 - `style.css` - styling
