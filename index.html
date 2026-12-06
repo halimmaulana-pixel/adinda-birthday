@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Adinda</title>
+  <meta name="description" content="Sebuah laman ulang tahun untuk Adinda Nadira Larasati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="page">
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="mini-brand">laman binar</span>
+      </div>
+      <div class="topbar-right">
+        <button class="chip-btn" id="calmBtn" aria-pressed="false" title="Kurangi animasi">Mode Tenang</button>
+        <button class="chip-btn" id="resetBtn" title="Ulang progres">Ulangi</button>
+      </div>
+    </div>
+
+    <header class="hero" id="top">
+      <p class="eyebrow">7 Desember • penanda waktu bagi yang masih bertahan</p>
+      <p class="tag">untuk: <span class="accent" id="toName">Adinda Nadira Larasati</span></p>
+      <h1>Selamat Ulang Tahun,<br><span class="serif" id="toNameShort">Adinda.</span></h1>
+      <div class="meta-row">
+        <span class="meta-pill" id="agePill">33 tahun menapaki buana</span>
+        <span class="meta-pill" id="countdownPill"></span>
+      </div>
+      <p class="lede">
+        Sebuah laman kecil. Sebab menata semesta masih <em>memuat</em>,
+        mari mulai dari hal yang lebih realistis: membuatmu tersenyum sebentar.
+        <span class="muted">(target minimal, agar kewarasan tetap ikut serta.)</span>
+      </p>
+      <div class="hero-note">
+        <p><strong>Iktiar hari ini:</strong> nyalakan 3 binar, himpun jejak pencapaianmu, lalu baca sepucuk surat yang ditulis dengan niat baik dan secuil lelah-eksistensial.</p>
+      </div>
+      <a class="btn" href="#puzzle" id="startBtn">Mulai iktiar kecil ini</a>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </header>
+
+    <section class="section intro-card">
+      <div class="section-head">
+        <p class="eyebrow">pengantar singkat</p>
+        <h2>Rancangannya sederhana.</h2>
+      </div>
+      <div class="two-col">
+        <p>
+          Ini bukan laman ultah yang gempita. Tak ada foto, tak ada balon PDF,
+          tak ada janji hidup akan mendadak lapang selepas ini. Kita memilih jujur.
+        </p>
+        <p>
+          Yang ada hanyalah <span class="accent">3 pertanyaan saksama</span> untuk insan sapio yang kalbunya sering riuh,
+          dan <span class="accent">jejak-jejak pencapaian</span> yang mungkin luput kau rayakan
+          karena terlalu sibuk tampak tangguh.
+        </p>
+      </div>
+    </section>
+
+    <section class="section puzzle" id="puzzle">
+      <div class="section-head">
+        <p class="eyebrow">opsi 2: kuis saksama (ramah bagi perenung)</p>
+        <h2>Nyalakan 3 binar.</h2>
+        <p class="sub">Tak ada rapor. Jika keliru, tak mengapa. Hidup pun kerap keliru, tapi masih berdaya melanjut.</p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progres bertahan</span>
+          <span id="progressText">0 / 3 binar</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="puzzle-grid">
+        <article class="puzzle-card" id="card-1" data-card="1">
+          <div class="card-top">
+            <span class="star" id="star-1">☆</span>
+            <span class="card-num">BINAR 01</span>
+          </div>
+          <h3>Pertanyaan yang luput dari KPI</h3>
+          <p class="question">Apa yang tetap bernilai luhur, meski tak disambut tepuk tangan, tak masuk laporan, dan tak berbuah piagam?</p>
+          <div class="options">
+            <button class="opt" data-answer="wrong" data-msg="Nikmat sesaat, tapi nilainya luruh saat tagihan tiba.">Diskon tanggal kembar yang memabukkan</button>
+            <button class="opt" data-answer="correct" data-unlock="1">Ikhtiarmu yang senyap namun tetap berjalan, bahkan saat batinmu letih luar biasa</button>
+            <button class="opt" data-answer="wrong" data-msg="Ini mitos yang disebarkan oleh mereka yang tak punya notifikasi WA.">Tidur pulas delapan jam setiap malam</button>
+          </div>
+          <p class="feedback" id="feedback-1" aria-live="polite"></p>
+          <div class="reveal" id="reveal-1">
+            <p class="reveal-kicker">TERSINGKAP</p>
+            <p>"Tak semua kerja keras tampak. Namun yang tak tampak tetap nyata lelahnya, dan tetap nyata mulianya."</p>
+          </div>
+        </article>
+
+        <article class="puzzle-card locked" id="card-2" data-card="2">
+          <div class="card-top">
+            <span class="star" id="star-2">☆</span>
+            <span class="card-num">BINAR 02</span>
+          </div>
+          <h3>Pertanyaan pukul dua pagi</h3>
+          <p class="question">Saat gelisah melimpah-ruah dan dunia terasa sunyi, kebenaran mana yang paling sukar dipercaya namun tetap sahih?</p>
+          <div class="options">
+            <button class="opt" data-answer="wrong" data-msg="Kadang manjur lima detik. Setelah itu, pikirannya minta jilid dua.">Semua perkara luruh oleh satu kutipan motivasi</button>
+            <button class="opt" data-answer="wrong" data-msg="Bukan fakta, itu hanya suara muram yang sedang sok yakin.">Bila seorang diri, berarti tak ada yang memerlukanmu</button>
+            <button class="opt" data-answer="correct" data-unlock="2">Kamu tetap berharga, bahkan pada hari ketika dirimu merasa hampa dan tak berguna</button>
+          </div>
+          <p class="feedback" id="feedback-2" aria-live="polite"></p>
+          <div class="reveal" id="reveal-2">
+            <p class="reveal-kicker">TERSINGKAP</p>
+            <p>"Pikiran yang temaram itu piawai merangkai cerita. Namun piawai bercerita tak selalu berarti benar."</p>
+          </div>
+        </article>
+
+        <article class="puzzle-card locked" id="card-3" data-card="3">
+          <div class="card-top">
+            <span class="star" id="star-3">☆</span>
+            <span class="card-num">BINAR 03</span>
+          </div>
+          <h3>Pertanyaan paling gawat (tetap bernapas)</h3>
+          <p class="question">Mengapa kamu masih perlu menetap di dunia ini?</p>
+          <div class="options">
+            <button class="opt" data-answer="wrong" data-msg="Sahih secara administrasi, tapi belum menyentuh kalbu.">Karena jika tiada, siapa yang akan menaklukkan surel esok hari</button>
+            <button class="opt" data-answer="correct" data-unlock="3">Karena hadirnya kamu—meski sering tak kau sadari—pernah menjadi teduh, penolong, atau penguat bagi orang lain</button>
+            <button class="opt" data-answer="wrong" data-msg="Bumi memang memerlukan, tapi jawaban yang lebih hakiki ada di sebelahnya.">Karena bumi butuh minimal satu orang yang overthinking agar tetap seimbang</button>
+          </div>
+          <p class="feedback" id="feedback-3" aria-live="polite"></p>
+          <div class="reveal" id="reveal-3">
+            <p class="reveal-kicker">TERSINGKAP</p>
+            <p>"Kamu tak perlu menjelma agung dulu untuk layak tinggal. Kamu layak tinggal, bahkan saat sekadar bertahan."</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section achievements" id="achievements">
+      <div class="section-head">
+        <p class="eyebrow">opsi 1: papan pencapaian (jejak bukti)</p>
+        <h2>Hal-hal yang patut kau takzimi.</h2>
+        <p class="sub">Ini bukan daftar riwayat hidup. Ini pengingat bahwa engkau telah melangkah jauh, meski kerap merasa belum apa-apa.</p>
+      </div>
+
+      <div class="badge-grid">
+        <div class="badge" data-badge="1">
+          <div class="badge-icon">✦</div>
+          <p class="badge-label">PENCAPAIAN TERSINGKAP</p>
+          <h3>S.E. (Sarjana Ekonomi, bukan Sarjana Emosi*)</h3>
+          <p>Gelar yang dirakit dengan belajar, lelah, dan ketetapan untuk lanjut. Fondasi yang tak jatuh dari langit.</p>
+          <p class="footnote">*Sarjana Emosi juga, tapi itu peminatan tak resmi.</p>
+        </div>
+        <div class="badge" data-badge="2">
+          <div class="badge-icon">⌂</div>
+          <p class="badge-label">PENCAPAIAN TERSINGKAP</p>
+          <h3>Penjaga Gerbang Kampus</h3>
+          <p>Berkhidmat di USU, menjadi bagian dari nalar yang menolong banyak mahasiswa melangkah. Tak semua pahlawan berjubah; ada yang berjibaku dengan absensi.</p>
+        </div>
+        <div class="badge" data-badge="3">
+          <div class="badge-icon">◈</div>
+          <p class="badge-label">PENCAPAIAN TERSINGKAP</p>
+          <h3>Pekerja Keras yang Masih Menyimpan Mimpi</h3>
+          <p>Lelah iya. Gelisah iya. Namun masih memikirkan riset, masa depan, dan perkara besar. Itu bukan cela; itu pertanda kalbumu masih peduli.</p>
+        </div>
+        <div class="badge" data-badge="special">
+          <div class="badge-icon">☼</div>
+          <p class="badge-label">PENCAPAIAN LANGKA</p>
+          <h3>Bertahan, Padahal Kalbu Riuh</h3>
+          <p>Ini pencapaian paling diremehkan. Tak ada panggungnya, tak ada pialanya. Namun payahnya bukan main. Dan kamu masih di sini.</p>
+        </div>
+      </div>
+      <p class="badge-note" id="badgeNote">Nyalakan binar di atas untuk menyingkap pencapaian satu per satu.</p>
+    </section>
+
+    <section class="section letter" id="letter">
+      <div class="section-head">
+        <p class="eyebrow">surat penutup (yang sungguh-sungguh)</p>
+        <h2>Untuk Adinda, di ulang tahunmu.</h2>
+      </div>
+      <div class="letter-paper" id="letterPaper">
+        <p class="letter-date">7 Desember — untuk seseorang yang kerap lupa memberi takzim pada dirinya sendiri.</p>
+
+        <p>Hai, Adinda.</p>
+
+        <p>
+          Selamat ulang tahun. Semoga hari ini kau menerima satu hal yang jarang kau hadiahkan pada dirimu:
+          <em>pengakuan</em>. Bukan gemuruh tepuk tangan, bukan piala, bukan daftar tugas yang tuntas.
+          Hanya pengakuan sederhana bahwa engkau telah bekerja keras, telah melangkah sejauh ini, dan itu sungguh nyata.
+        </p>
+
+        <p>
+          Aku tahu (atau setidaknya aku mendengar) kepalamu kerap riuh. Gelisah berkelindan sampai tubuh ikut payah.
+          Kadang dunia terasa sunyi sekali, hingga terlintas niat untuk meninggalkan segalanya.
+          Tentang itu: aku tak hendak berlagak arif seolah paham seluruh lukamu.
+        </p>
+
+        <p>
+          Namun izinkan aku berkata jujur:
+          <strong>hidup memang kadang menyerupai menanti aplikasi birokrasi—lamban, menguras sabar, dan alasan "mengapa harus begini" sering tak terjelaskan.</strong>
+          Tetapi itu bukan bukti bahwa kau tak layak ada di dalamnya.
+        </p>
+
+        <p>
+          Kau layak ada, bahkan saat tak produktif.
+          Kau layak ada, bahkan saat bukan juara.
+          Kau layak ada, bahkan saat sendirian dan merasa tak seorang pun memahami.
+        </p>
+
+        <p>
+          Seluruh pencapaianmu—yang terlihat maupun yang senyap—adalah bukti.
+          Bukan bukti bahwa kau harus selalu perkasa.
+          Melainkan bukti bahwa kau telah berjuang dengan cara yang tak semua orang sanggup.
+        </p>
+
+        <p class="letter-highlight">
+          Maka bila hari ini terasa berat, tak mengapa beristirahat.
+          Tak mengapa belum baik-baik saja.
+          Namun tolong, tetaplah tinggal.<br>
+          <span class="highlight-soft">Dunia ini memang sering gaduh, tetapi tanpamu akan ada ruang yang terasa lowong—meski kini kau belum selalu mampu melihatnya.</span>
+        </p>
+
+        <p>
+          Selamat ulang tahun, Adinda.
+          Semoga tahun ini lebih ramah pada kepalamu.
+          Semoga kau menemukan alasan-alasan kecil untuk tetap di sini: satu percakapan jujur, satu tawa renyah, satu hari yang lebih lapang.
+        </p>
+
+        <p class="letter-sign">
+          Dengan tulus,<br>
+          <span class="serif sign-name">seseorang yang ingin kau tetap ada.</span>
+        </p>
+      </div>
+
+      <div class="final-actions">
+        <button class="btn btn-ghost" id="confettiBtn">Rayakan kecil-kecilan 🎉</button>
+        <button class="btn btn-ghost" id="affirmBtn">Tarik satu kalimat</button>
+        <button class="btn btn-ghost" id="copyBtn">Salin tautan</button>
+        <a class="btn btn-ghost" href="#top">Kembali ke puncak</a>
+      </div>
+      <p class="affirmation" id="affirmationText" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-main">Dirakit dengan niat baik, secuil humor kelam, dan banyak harap agar kau tetap di sini.</p>
+      <p class="footer-note">Bila hari ini terasa terlalu berat, kau tak harus memikulnya seorang diri. Cobalah bercerita kepada orang yang kau percaya. Jika butuh pertolongan profesional sekarang: <strong>Halo Kemenkes 1500-567</strong> (24 jam) atau layanan dukungan krisis setempat.</p>
+      <p class="footer-tiny">© 2026 — untuk Adinda. No photos, just stars.</p>
+    </footer>
+  </main>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
