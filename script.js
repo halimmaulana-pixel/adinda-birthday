@@ -164,7 +164,7 @@
     const reveal = $('reveal-' + n);
     const feedback = $('feedback-' + n);
     if (reveal) reveal.classList.add('show');
-    if (feedback) { feedback.textContent = 'Tepat. Nalar sapio-mu masih pijar, meski kalbu sedang payah.'; feedback.className = 'feedback ok'; }
+    if (feedback) { feedback.textContent = 'Tepat. Pikiran sapio-mu masih terang, meski hati lagi capek.'; feedback.className = 'feedback ok'; }
     markStar(n);
     setCardState(n, 'unlocked');
     unlockBadge(n);
@@ -198,7 +198,7 @@
         setCardState(n, prevUnlocked ? 'unlocked' : 'locked');
         // restore a wrong feedback message if any
         if ((state.wrong[n] || []).length > 0 && feedback) {
-          feedback.textContent = 'Ada yang meleset, tapi tak mengapa. Coba lagi dengan tenang.';
+          feedback.textContent = 'Tadi ada yang meleset, tidak apa. Coba lagi pelan pelan.';
           feedback.className = 'feedback nope';
         }
       }
@@ -219,7 +219,7 @@
       btn.addEventListener('click', () => {
         if (state.unlocked[cardNum]) return;
         if (cardNum > 1 && !state.unlocked[cardNum - 1]) {
-          if (feedback) { feedback.textContent = 'Nyalakan binar sebelumnya dulu. Satu per satu. Seperti hidup, sayangnya.'; feedback.className = 'feedback nope'; }
+          if (feedback) { feedback.textContent = 'Nyalakan binar sebelumnya dulu. Satu per satu. Seperti nulis skripsi, sabar dulu.'; feedback.className = 'feedback nope'; }
           return;
         }
         const isCorrect = btn.dataset.answer === 'correct';
@@ -248,7 +248,7 @@
           btn.disabled = true;
           if (!state.wrong[cardNum]) state.wrong[cardNum] = [];
           if (!state.wrong[cardNum].includes(idx)) state.wrong[cardNum].push(idx);
-          const msg = btn.dataset.msg || 'Belum tepat, tapi tetap boleh bernapas dulu.';
+          const msg = btn.dataset.msg || 'Belum tepat, tapi tidak apa. Tarik napas dulu, coba lagi.';
           if (feedback) { feedback.textContent = msg; feedback.className = 'feedback nope'; }
           saveState();
         }
@@ -308,18 +308,20 @@
 
   // Affirmations
   const affirmations = [
-    'Lelahmu sahih. Itu tanda kau sungguh-sungguh berjuang, bukan tanda kau gagal.',
-    'Kau tak wajib selalu cemerlang untuk tetap layak dicintai.',
-    'Kalbu yang riuh bukan aib; ia sering milik orang yang berpikir dalam.',
-    'Satu langkah kecil hari ini tetaplah langkah. Tak perlu gempita untuk menjadi berarti.',
-    'Jika hari ini kau hanya bertahan, itu pun pencapaian yang layak ditakzimi.',
-    'Engkau boleh istirahat tanpa merasa bersalah. Bahkan mesin pun butuh jeda.',
-    'Nilaimu tak ditakar oleh seberapa produktif dirimu pada hari yang berat.',
-    'Ada orang yang merasa terbantu oleh hadirnya kamu, meski kamu tak pernah mendengarnya.',
-    'Tak apa-apa belum tahu semua jawabannya. Hidup bukan ujian yang harus sempurna.',
-    'Kamu bukan beban. Kamu manusia yang sedang belajar memikul hari.',
-    'Pikiran yang temaram bisa menipu; kebenaranmu tetap: kau berharga.',
-    'Pelan pun sampai. Sunyi pun tak berarti sendirian selamanya.'
+    'Lelahmu itu nyata. Itu tanda kamu sudah berjuang, bukan tanda kamu gagal.',
+    'Kamu tidak harus selalu cemerlang untuk tetap layak dicintai.',
+    'Kepala yang riuh itu sering dimiliki orang yang pikirannya dalam. Itu juga bagian dari pesonamu.',
+    'Satu langkah kecil hari ini tetap langkah. Tidak perlu gempita untuk jadi berarti.',
+    'Kalau hari ini kamu cuma bertahan, itu tetap pencapaian besar.',
+    'Kamu boleh istirahat tanpa merasa bersalah. Bahkan laptop butuh ngecas.',
+    'Nilaimu tidak diukur dari seberapa produktif kamu di hari yang berat.',
+    'Ada orang yang merasa terbantu oleh hadirnya kamu, meski kamu tidak pernah dengar itu langsung.',
+    'Tidak apa apa kalau belum punya semua jawaban. Hidup itu draf, bukan makalah final.',
+    'Kamu bukan beban. Kamu manusia yang sedang belajar memikul hari dengan caramu sendiri.',
+    'Pikiran yang gelap bisa bikin kesimpulan palsu. Kamu tetap berharga, itu fakta yang lebih kuat.',
+    'Kalau hidupmu seperti naskah, bab yang sulit ini bukan akhir. Ini cuma bagian revisi.',
+    'Cara kamu suka belajar itu manis sekali. Dunia butuh orang yang masih mau penasaran.',
+    'Semoga kamu dicintai seperti temuan penting: nyata, langka, dan layak dijaga.'
   ];
   const affirmBtn = $('affirmBtn');
   const affirmationText = $('affirmationText');

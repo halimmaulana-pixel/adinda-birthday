@@ -1,16 +1,16 @@
 # Selamat Ulang Tahun, Adinda 🎂
 
-Web app ucapan ulang tahun statis (HTML/CSS/JS) untuk **Adinda Nadira Larasati** — kombinasi konsep:
+Web app ucapan ulang tahun statis (HTML/CSS/JS) untuk **Adinda Nadira Larasati** - kombinasi konsep:
 - **Achievement Board** (validasi pencapaian/milestone)
 - **Sapio Puzzle** (3 pertanyaan reflektif untuk membuka pesan)
 
 Gaya bahasa: hangat, jujur, sedikit humor gelap ala stand-up (Wira Nagara vibe), dengan pesan bijak/puitis yang memotivasi. Tanpa foto.
 
 ## Isi folder
-- `index.html` — halaman utama
-- `style.css` — styling
-- `script.js` — interaksi puzzle, progress, starfield, confetti
-- `README.md` — dokumen ini
+- `index.html` - halaman utama
+- `style.css` - styling
+- `script.js` - interaksi puzzle, progress, starfield, confetti
+- `README.md` - dokumen ini
 
 ## Jalankan lokal
 Cukup buka `index.html` di browser.
